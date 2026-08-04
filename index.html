@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketing Snapshot — The Wash Agency</title>
+<style>
+/* ============================================================
+   Tokens — lifted directly from the Wash Agency design system
+   (colors_and_type.css / SKILL.md). Dark canvas is a brand
+   non-negotiable ("Default canvas is True Black"), so this page
+   is deliberately single-theme rather than inverted for light.
+   Effra is trial-licensed and not embeddable here yet, so display
+   type falls back to Inter/system-ui — same fallback the brand's
+   own token file already declares.
+   ============================================================ */
+:root {
+  --wash-gold: #EAC873;
+  --wash-gold-deep: #D4AF54;
+  --ink: #000000;
+  --ink-2: #0A0A0A;
+  --ink-3: #141414;
+  --rule: rgba(255,255,255,0.08);
+  --rule-strong: rgba(255,255,255,0.14);
+
+  --fg: #EAEAEA;
+  --fg-strong: #FFFFFF;
+  --fg-mute: #9A9A9A;
+  --fg-faint: #5C5C5C;
+
+  --positive: #5BCC93;
+  --warning: #EAC873; /* warning is gold, by design — matches the brand token exactly */
+  --negative: #E5644E;
+
+  --font-display: "Effra", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-accent: "Playfair Display", "Iowan Old Style", Georgia, serif;
+  --font-mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, monospace;
+
+  --r-card: 24px;
+  --r-pill: 9999px;
+  --r-chip: 8px;
+
+  --t-fast: 160ms;
+  --t-med: 240ms;
+  --t-slow: 480ms;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --container-max: 1180px;
+  --container-pad: clamp(20px, 4vw, 56px);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background: var(--ink);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  margin: 0;
+}
+
+body {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 80px) var(--container-pad) 64px;
+}
+
+::selection { background: var(--wash-gold); color: #000; }
+
+/* ---------- type ---------- */
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wash-gold);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: var(--wash-gold);
+  display: inline-block;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(34px, 4.4vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--fg-strong);
+  margin: 14px 0 10px;
+  text-wrap: balance;
+}
+h1 em {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.meta {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--fg-mute);
+  font-variant-numeric: tabular-nums;
+}
+.meta code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background: var(--ink-3);
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--fg);
+}
+
+h2.section {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-mute);
+  margin: 0 0 16px;
+}
+
+/* ---------- layout ---------- */
+header { margin-bottom: 56px; }
+
+section + section { margin-top: 56px; }
+
+/* ---------- metric cards ---------- */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.metric-card {
+  background: var(--ink-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-card);
+  padding: 22px 20px;
+  transition: border-color var(--t-med) var(--ease);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: rise var(--t-slow) var(--ease) forwards;
+}
+.metric-card:hover { border-color: var(--rule-strong); }
+.metric-card:hover .metric-label { color: var(--wash-gold); }
+
+.metric-label {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--fg-mute);
+  transition: color var(--t-med) var(--ease);
+}
+.metric-stat {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 34px;
+  letter-spacing: -0.01em;
+  color: var(--fg-strong);
+  font-variant-numeric: tabular-nums;
+  margin: 10px 0 6px;
+}
+.metric-sub {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fg-mute);
+  min-height: 39px;
+}
+
+/* ---------- status chip ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  padding: 5px 10px 5px 8px;
+  border-radius: var(--r-pill);
+  margin-top: 12px;
+}
+.chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.chip.positive { color: var(--positive); background: rgba(91,204,147,0.12); }
+.chip.warning  { color: var(--warning);  background: rgba(234,200,115,0.12); }
+.chip.negative { color: var(--negative); background: rgba(229,100,78,0.12); }
+
+/* ---------- tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-card);
+  background: var(--ink-2);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+th {
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+td {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14.5px;
+  color: var(--fg);
+  white-space: nowrap;
+}
+tbody tr { transition: background var(--t-med) var(--ease); }
+tbody tr:hover { background: rgba(255,255,255,0.02); }
+tbody tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.dim { color: var(--fg-mute); }
+td.empty { color: var(--fg-faint); }
+
+.footnote {
+  font-size: 12.5px;
+  color: var(--fg-faint);
+  margin-top: 14px;
+  line-height: 1.6;
+}
+.footnote code { font-family: var(--font-mono); color: var(--fg-mute); }
+
+/* ---------- recommended actions ---------- */
+.actions { display: flex; flex-direction: column; gap: 2px; }
+.action {
+  position: relative;
+  background: var(--ink-2);
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--wash-gold);
+  border-radius: var(--r-chip);
+  padding: 16px 20px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--fg);
+  transition: border-color var(--t-med) var(--ease), background var(--t-med) var(--ease);
+}
+.action + .action { margin-top: 10px; }
+.action:hover { background: var(--ink-3); border-color: var(--rule-strong); border-left-color: var(--wash-gold); }
+.action strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+.action code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background: var(--ink-3);
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--wash-gold);
+}
+
+/* ---------- footer ---------- */
+footer {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  font-size: 12.5px;
+  color: var(--fg-faint);
+}
+
+/* ---------- motion ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.metrics .metric-card:nth-child(1) { animation-delay: 0ms; }
+.metrics .metric-card:nth-child(2) { animation-delay: 40ms; }
+.metrics .metric-card:nth-child(3) { animation-delay: 80ms; }
+.metrics .metric-card:nth-child(4) { animation-delay: 120ms; }
+.metrics .metric-card:nth-child(5) { animation-delay: 160ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .metric-card { animation: none; opacity: 1; transform: none; }
+  * { transition: none !important; }
+}
+
+a { color: inherit; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">The Wash Agency &middot; Live from WashOS</div>
+  <h1>Marketing <em>Snapshot</em></h1>
+  <div class="meta">Pulled live from WashOS &middot; 2026&#8209;07&#8209;23 &middot; Location <code>qviA6S2LXC3S1aqyql1m</code></div>
+</header>
+
+<section aria-label="Headline metrics">
+  <div class="metrics">
+    <div class="metric-card">
+      <div class="metric-label">Social posts (7d)</div>
+      <div class="metric-stat">0</div>
+      <div class="metric-sub">Across Instagram, Threads, LinkedIn, YouTube</div>
+      <span class="chip negative">No activity</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">New pipeline opportunities (30d)</div>
+      <div class="metric-stat">0</div>
+      <div class="metric-sub">Newest opportunity account-wide is from 2026-01-08</div>
+      <span class="chip negative">Stalled</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">New leads (30d)</div>
+      <div class="metric-stat">8</div>
+      <div class="metric-sub">8 of 8 unattributed &mdash; no source tag</div>
+      <span class="chip warning">Untracked</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Ad spend visibility</div>
+      <div class="metric-stat">&mdash;</div>
+      <div class="metric-sub">Google Ads: 0 accounts &middot; LinkedIn Ads: not connected</div>
+      <span class="chip negative">No data</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Email list health</div>
+      <div class="metric-stat">&mdash;</div>
+      <div class="metric-sub">Blocked: 401, missing campaigns.readonly scope</div>
+      <span class="chip negative">Blocked</span>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Connected social accounts">
+  <h2 class="section">Connected Social Accounts</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Token status</th>
+          <th class="num">Posts (7d)</th>
+          <th class="num">Impressions</th>
+          <th class="num">Followers &Delta;</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Instagram</td><td><span class="chip positive">Valid</span></td><td class="num">0</td><td class="num">0</td><td class="num">+4</td></tr>
+        <tr><td>Threads</td><td><span class="chip positive">Valid</span></td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td>LinkedIn</td><td><span class="chip positive">Valid</span></td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td>YouTube</td><td><span class="chip warning">Expiry passed*</span></td><td class="num">0</td><td class="num">0</td><td class="num empty">&mdash;</td></tr>
+        <tr><td>Google Business Profile</td><td><span class="chip warning">Expiry passed*</span></td><td class="num empty">&mdash;</td><td class="num empty">&mdash;</td><td class="num empty">&mdash;</td></tr>
+        <tr><td>Facebook</td><td><span class="chip negative">Expired since 2025-01-19</span></td><td class="num empty">&mdash;</td><td class="num empty">&mdash;</td><td class="num empty">&mdash;</td></tr>
+        <tr><td>Twitter / X</td><td><span class="chip negative">Expired</span></td><td class="num empty">&mdash;</td><td class="num empty">&mdash;</td><td class="num empty">&mdash;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footnote">*API reports <code>isExpired: false</code> but the listed expiry date has already passed &mdash; flagged for manual verification, not treated as hard-expired.</div>
+</section>
+
+<section aria-label="Pipeline breakdown">
+  <h2 class="section">Pipeline Breakdown</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Pipeline</th>
+          <th class="num">Total opportunities</th>
+          <th>Primary source</th>
+          <th>Newest opportunity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Main Funnel</td><td class="num">11</td><td class="dim">FB Lead (all $0 recorded value)</td><td class="dim">2026-01-08</td></tr>
+        <tr><td>DR</td><td class="num">1</td><td class="dim">Voice AI Chat Widget ($10,001)</td><td class="dim">2025-10-18</td></tr>
+        <tr><td>YOUR PROMOTION Pipeline</td><td class="num">0</td><td class="empty">&mdash;</td><td class="empty">&mdash;</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-label="Recommended actions">
+  <h2 class="section">Recommended Actions</h2>
+  <div class="actions">
+    <div class="action"><strong>Diagnose the posting stop.</strong> Zero posts across every working social account in 7 days &mdash; this is a scheduling gap, not an engagement problem. Route to <code>social-calendar-check</code>.</div>
+    <div class="action"><strong>Close the lead-attribution gap.</strong> All 8 leads from the last 30 days carry no source tag, and pipeline has had zero new opportunities in the same window &mdash; leads are arriving but nothing downstream is tracking or converting them.</div>
+    <div class="action"><strong>Grant the email scope.</strong> <code>emails/campaigns.readonly</code> is missing from the current WashOS token &mdash; list health has been unreadable since before this session.</div>
+    <div class="action"><strong>Reconnect Facebook and Twitter/X</strong>, and manually verify Google Business Profile and YouTube token expiry &mdash; the API's <code>isExpired</code> flag doesn't match their listed expiry dates.</div>
+    <div class="action"><strong>Confirm Ad platform intent.</strong> Google Ads shows zero accounts and LinkedIn Ads isn't integrated for this location &mdash; if ads were never meant to run here, mark this domain N/A instead of &ldquo;blocked&rdquo; going forward.</div>
+  </div>
+</section>
+
+<footer>
+  All figures pulled live via WashOS MCP this run. No estimated or fabricated values &mdash; domains with no data are marked as such above, not filled in.
+</footer>
+
+</body>
+</html>
